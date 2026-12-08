@@ -1,0 +1,8 @@
+{
+  "redirects": [
+    { "source": "/sweet-venom", "destination": "/sweet-venom/", "permanent": true },
+    { "source": "/sweet-venom.html", "destination": "/sweet-venom/", "permanent": true },
+    { "source": "/crimson-crown.html", "destination": "https://www.chaoscovenstead.com/crimson-crown.html", "permanent": false },
+    { "source": "/:page(binary-star|cain|heartspire|monroe|mythic-past|shadow-archive).html", "destination": "https://www.chaoscovenstead.com/:page.html", "permanent": false }
+  ]
+}

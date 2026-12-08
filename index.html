@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monroe Reign — Enter the Carnival</title>
+<meta name="description" content="Monroe Reign. Dark pop. Gothic carnival. Where chaos becomes couture.">
+<meta property="og:title" content="Monroe Reign">
+<meta property="og:description" content="Dark pop. Gothic carnival. Where chaos becomes couture.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+/* ── TOKENS ── */
+:root {
+  --black:   #050208;
+  --deep:    #0c0510;
+  --void:    #07030d;
+  --cream:   #f0e2cc;
+  --cream2:  #e8d4b4;
+  --gold:    #c9a84c;
+  --gold2:   #e6c96a;
+  --crimson: #7a000e;
+  --red:     #c41e3a;
+  --red2:    #ff1a2e;
+  --purple:  #2a0a3a;
+  --dusk:    #1a0520;
+  --merlot:  #3d0a1a;
+  --smoke:   rgba(5,2,8,0.75);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black);
+  color: var(--cream);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ── NAV ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1.2rem 2.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.5s, padding 0.4s;
+}
+.nav.is-scrolled {
+  background: rgba(5,2,8,0.95);
+  backdrop-filter: blur(12px);
+  padding: 0.8rem 2.5rem;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.nav__logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.nav__links { display: flex; gap: 2.4rem; list-style: none; }
+.nav__links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream2);
+  transition: color 0.25s;
+}
+.nav__links a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 60%, rgba(122,0,14,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 50% at 30% 80%, rgba(42,10,58,0.5) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 70% 20%, rgba(196,30,58,0.15) 0%, transparent 50%),
+    linear-gradient(170deg, var(--void) 0%, var(--dusk) 40%, var(--merlot) 70%, var(--black) 100%);
+}
+
+/* Floating particles */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle 1px at 15% 25%, rgba(201,168,76,0.6) 0%, transparent 100%),
+    radial-gradient(circle 1px at 85% 15%, rgba(201,168,76,0.4) 0%, transparent 100%),
+    radial-gradient(circle 1.5px at 55% 70%, rgba(255,26,46,0.5) 0%, transparent 100%),
+    radial-gradient(circle 1px at 25% 80%, rgba(201,168,76,0.3) 0%, transparent 100%),
+    radial-gradient(circle 1px at 75% 45%, rgba(240,226,204,0.4) 0%, transparent 100%),
+    radial-gradient(circle 2px at 40% 15%, rgba(201,168,76,0.5) 0%, transparent 100%),
+    radial-gradient(circle 1px at 90% 65%, rgba(255,26,46,0.4) 0%, transparent 100%),
+    radial-gradient(circle 1.5px at 10% 55%, rgba(201,168,76,0.3) 0%, transparent 100%),
+    radial-gradient(circle 1px at 60% 90%, rgba(240,226,204,0.3) 0%, transparent 100%),
+    radial-gradient(circle 2px at 30% 40%, rgba(255,26,46,0.3) 0%, transparent 100%);
+  animation: drift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+/* Scan-line texture */
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(5,2,8,0.08) 2px,
+    rgba(5,2,8,0.08) 4px
+  );
+  pointer-events: none;
+}
+@keyframes drift {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-15px) scale(1.02); }
+}
+
+.hero__inner {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 0 2rem;
+  max-width: 900px;
+}
+.hero__kicker {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.8rem;
+  opacity: 0.9;
+}
+.hero__title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-weight: 900;
+  line-height: 0.95;
+  color: var(--cream);
+  text-shadow:
+    0 0 60px rgba(201,168,76,0.3),
+    0 0 120px rgba(196,30,58,0.2),
+    2px 2px 0 rgba(0,0,0,0.5);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+.hero__title span {
+  display: block;
+  color: var(--gold);
+  font-size: 0.55em;
+  letter-spacing: 0.25em;
+  text-shadow: 0 0 40px rgba(201,168,76,0.6);
+}
+.hero__sub {
+  font-size: 1.3rem;
+  font-style: italic;
+  color: rgba(240,226,204,0.75);
+  margin-bottom: 3rem;
+  letter-spacing: 0.05em;
+}
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+.btn {
+  display: inline-block;
+  padding: 0.9rem 2.4rem;
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  border: 1px solid;
+  transition: all 0.35s;
+  cursor: pointer;
+}
+.btn--primary {
+  background: var(--crimson);
+  border-color: var(--red);
+  color: var(--cream);
+  box-shadow: 0 0 24px rgba(196,30,58,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.btn--primary:hover {
+  background: var(--red);
+  box-shadow: 0 0 40px rgba(196,30,58,0.7), 0 0 80px rgba(196,30,58,0.3);
+  transform: translateY(-2px);
+}
+.btn--ghost {
+  background: transparent;
+  border-color: rgba(201,168,76,0.4);
+  color: var(--gold);
+}
+.btn--ghost:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 24px rgba(201,168,76,0.3);
+  color: var(--gold2);
+}
+.hero__scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: rgba(201,168,76,0.5);
+  animation: pulse 2.5s ease-in-out infinite;
+}
+.hero__scroll::after {
+  content: '';
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, rgba(201,168,76,0.5), transparent);
+}
+@keyframes pulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+/* ── MARQUEE RIBBON ── */
+.ribbon {
+  overflow: hidden;
+  padding: 0.7rem 0;
+  white-space: nowrap;
+  user-select: none;
+}
+.ribbon--gold  { background: var(--gold); }
+.ribbon--red   { background: var(--crimson); }
+.ribbon--dark  { background: var(--deep); border-top: 1px solid rgba(201,168,76,0.2); border-bottom: 1px solid rgba(201,168,76,0.2); }
+.ribbon__track {
+  display: inline-flex;
+  animation: ribbon-scroll 30s linear infinite;
+}
+.ribbon--reverse .ribbon__track { animation-direction: reverse; }
+.ribbon__item {
+  display: inline-flex; align-items: center; gap: 1.2rem;
+  font-family: 'Cinzel', serif; font-size: 0.72rem;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  padding: 0 1.5rem;
+}
+.ribbon--gold  .ribbon__item { color: var(--black); }
+.ribbon--red   .ribbon__item { color: var(--cream); }
+.ribbon--dark  .ribbon__item { color: var(--gold); }
+.ribbon__sep { font-size: 1rem; opacity: 0.6; }
+@keyframes ribbon-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── SECTION BASE ── */
+.section {
+  position: relative;
+  overflow: hidden;
+}
+.section__bg {
+  position: absolute; inset: 0;
+  z-index: 0;
+}
+.section__content {
+  position: relative; z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 7rem 2.5rem;
+}
+.section__header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+.section__kicker {
+  font-family: 'Cinzel', serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1rem;
+  opacity: 0.85;
+}
+.section__title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.1;
+}
+.section__rule {
+  width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 1.5rem auto 0;
+}
+
+/* ── SWEET VENOM ── */
+#sweet-venom .section__bg {
+  background:
+    radial-gradient(ellipse 70% 60% at 20% 50%, rgba(42,10,58,0.8) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 80% 30%, rgba(122,0,14,0.4) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 50% at 50% 80%, rgba(196,30,58,0.2) 0%, transparent 50%),
+    linear-gradient(135deg, var(--void) 0%, #150520 40%, #1f0a10 70%, var(--black) 100%);
+}
+#sweet-venom .section__bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle 1px at 20% 20%, rgba(201,168,76,0.4) 0%, transparent 100%),
+    radial-gradient(circle 1px at 80% 80%, rgba(201,168,76,0.3) 0%, transparent 100%),
+    radial-gradient(circle 1.5px at 60% 15%, rgba(255,26,46,0.4) 0%, transparent 100%),
+    radial-gradient(circle 1px at 15% 70%, rgba(201,168,76,0.3) 0%, transparent 100%),
+    radial-gradient(circle 1px at 90% 40%, rgba(240,226,204,0.3) 0%, transparent 100%);
+}
+
+.sv-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+.sv-tracks { }
+.track-list { list-style: none; }
+.track-row {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(201,168,76,0.1);
+  transition: border-color 0.25s;
+}
+.track-row:hover { border-color: rgba(201,168,76,0.3); }
+.track-row:hover .track-title { color: var(--gold); }
+.track-num {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  color: rgba(201,168,76,0.5);
+  letter-spacing: 0.1em;
+  text-align: right;
+}
+.track-title {
+  font-size: 1rem;
+  color: var(--cream);
+  transition: color 0.25s;
+  letter-spacing: 0.03em;
+}
+.track-time {
+  font-family: 'Cinzel', serif;
+  font-size: 0.7rem;
+  color: rgba(240,226,204,0.4);
+}
+.act-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 1.8rem 0 0.3rem;
+}
+.act-label:first-child { margin-top: 0; }
+.act-label span { color: rgba(240,226,204,0.45); letter-spacing: 0.15em; text-transform: none; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.85rem; margin-left: 0.4rem; }
+.track-list .track-row { grid-template-columns: 2.5rem 1fr; padding: 0.42rem 0; }
+
+.sv-art { }
+.photo-slot {
+  position: relative;
+  border: 1px solid rgba(201,168,76,0.25);
+  background: linear-gradient(135deg, rgba(42,10,58,0.4), rgba(122,0,14,0.2));
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1rem;
+  overflow: hidden;
+}
+.photo-slot::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(201,168,76,0.12);
+  pointer-events: none;
+}
+/* corner brackets */
+.photo-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(201,168,76,0.4) 1px, transparent 1px) 0 0 / 20px 20px no-repeat,
+    linear-gradient(to bottom, rgba(201,168,76,0.4) 1px, transparent 1px) 0 0 / 20px 20px no-repeat,
+    linear-gradient(to left, rgba(201,168,76,0.4) 1px, transparent 1px) 100% 0 / 20px 20px no-repeat,
+    linear-gradient(to bottom, rgba(201,168,76,0.4) 1px, transparent 1px) 100% 0 / 20px 20px no-repeat,
+    linear-gradient(to right, rgba(201,168,76,0.4) 1px, transparent 1px) 0 100% / 20px 20px no-repeat,
+    linear-gradient(to top, rgba(201,168,76,0.4) 1px, transparent 1px) 0 100% / 20px 20px no-repeat,
+    linear-gradient(to left, rgba(201,168,76,0.4) 1px, transparent 1px) 100% 100% / 20px 20px no-repeat,
+    linear-gradient(to top, rgba(201,168,76,0.4) 1px, transparent 1px) 100% 100% / 20px 20px no-repeat;
+  pointer-events: none;
+}
+.sv-photo { aspect-ratio: 3/4; }
+.photo-slot__label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(201,168,76,0.5);
+}
+.photo-slot__sub {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(240,226,204,0.3);
+}
+.sv-bio {
+  margin-top: 2rem;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: rgba(240,226,204,0.75);
+}
+
+.stream-row {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.stream-pill {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid rgba(201,168,76,0.3);
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  transition: all 0.25s;
+  background: rgba(201,168,76,0.05);
+}
+.stream-pill:hover {
+  background: rgba(201,168,76,0.12);
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(201,168,76,0.2);
+}
+.stream-pill svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* ── SAINT & REIGN ── */
+#saint-reign .section__bg {
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 50%, rgba(196,30,58,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 70% at 10% 60%, rgba(122,0,14,0.5) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 50% 10%, rgba(42,10,58,0.4) 0%, transparent 50%),
+    linear-gradient(145deg, var(--black) 0%, #140210 30%, #1f0516 60%, #0a0308 100%);
+}
+#saint-reign .section__bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 60px,
+    rgba(201,168,76,0.015) 60px,
+    rgba(201,168,76,0.015) 61px
+  );
+}
+
+.sr-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.sr-photo { aspect-ratio: 4/5; }
+.release-stack { display: flex; flex-direction: column; gap: 2rem; }
+.release-card {
+  padding: 1.8rem;
+  border: 1px solid rgba(201,168,76,0.15);
+  background: rgba(5,2,8,0.5);
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.release-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--crimson), var(--gold));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.release-card:hover { border-color: rgba(201,168,76,0.3); transform: translateX(4px); }
+.release-card:hover::before { opacity: 1; }
+.release-vial {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+.release-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.4rem;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+}
+.release-desc {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: rgba(240,226,204,0.6);
+  line-height: 1.6;
+}
+.release-desc strong {
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* ── CRIMSON CROWN ── */
+#crimson-crown .section__bg {
+  background:
+    radial-gradient(ellipse 55% 55% at 50% 50%, rgba(122,0,14,0.5) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 60% at 15% 30%, rgba(42,10,58,0.6) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 85% 70%, rgba(196,30,58,0.25) 0%, transparent 50%),
+    linear-gradient(180deg, #0a0308 0%, var(--merlot) 50%, #0a0308 100%);
+}
+
+.cc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 1rem;
+}
+.cc-card {
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(201,168,76,0.15);
+  background: rgba(5,2,8,0.6);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.cc-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.cc-card:hover { border-color: rgba(201,168,76,0.4); }
+.cc-card:hover::before { opacity: 1; }
+
+.cc-avatar {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 2px solid rgba(201,168,76,0.3);
+  margin: 0 auto 1.5rem;
+  background:
+    radial-gradient(circle at 40% 35%, rgba(201,168,76,0.15) 0%, transparent 50%),
+    radial-gradient(circle at 60% 65%, rgba(196,30,58,0.15) 0%, transparent 50%),
+    rgba(12,5,16,0.8);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+.cc-card:hover .cc-avatar { border-color: rgba(201,168,76,0.6); }
+.cc-avatar__initials {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.8rem;
+  color: rgba(201,168,76,0.4);
+}
+.cc-name {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.3rem;
+  color: var(--cream);
+  margin-bottom: 0.4rem;
+}
+.cc-role {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+.cc-bio {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: rgba(240,226,204,0.6);
+  line-height: 1.6;
+}
+
+/* ── LORE / GARDEN ── */
+#lore .section__bg {
+  background:
+    radial-gradient(ellipse 50% 70% at 50% 50%, rgba(42,10,58,0.6) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(122,0,14,0.3) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 50% at 80% 20%, rgba(201,168,76,0.08) 0%, transparent 50%),
+    linear-gradient(170deg, var(--black) 0%, #100318 40%, #0d020a 70%, var(--black) 100%);
+}
+#lore .section__bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    -60deg,
+    transparent,
+    transparent 80px,
+    rgba(201,168,76,0.012) 80px,
+    rgba(201,168,76,0.012) 81px
+  );
+}
+
+.lore-quote {
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+}
+.lore-quote::before, .lore-quote::after {
+  content: '';
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.4), transparent);
+}
+.lore-quote::before { top: 0; }
+.lore-quote::after  { bottom: 0; }
+.lore-quote__mark {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 5rem;
+  line-height: 0.5;
+  color: rgba(201,168,76,0.15);
+  display: block;
+  margin-bottom: 1rem;
+  user-select: none;
+}
+.lore-quote__text {
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(240,226,204,0.85);
+  letter-spacing: 0.03em;
+}
+.lore-quote__attr {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: 2rem;
+  opacity: 0.7;
+}
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--void);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 4rem 2.5rem 2.5rem;
+  text-align: center;
+}
+.footer__logo {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: 1.8rem;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 30px rgba(201,168,76,0.3);
+}
+.footer__tagline {
+  font-style: italic;
+  color: rgba(240,226,204,0.4);
+  font-size: 0.95rem;
+  margin-bottom: 2.5rem;
+}
+.footer__links {
+  display: flex; justify-content: center; gap: 2.5rem;
+  flex-wrap: wrap;
+  list-style: none;
+  margin-bottom: 3rem;
+}
+.footer__links a {
+  font-family: 'Cinzel', serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(240,226,204,0.4);
+  transition: color 0.25s;
+}
+.footer__links a:hover { color: var(--gold); }
+.footer__divider {
+  width: 80px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+  margin: 0 auto 2rem;
+}
+.footer__copy {
+  font-size: 0.75rem;
+  color: rgba(240,226,204,0.2);
+  letter-spacing: 0.08em;
+}
+
+/* ── SCROLL REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .nav__links { display: none; }
+  .sv-layout, .sr-layout { grid-template-columns: 1fr; }
+  .sr-layout { direction: rtl; }
+  .sr-layout > * { direction: ltr; }
+  .cc-grid { grid-template-columns: 1fr; }
+  .hero__cta { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav class="nav" id="nav">
+  <div class="nav__logo">Monroe Reign</div>
+  <ul class="nav__links">
+    <li><a href="#sweet-venom">Sweet Venom</a></li>
+    <li><a href="#saint-reign">Saint &amp; Reign</a></li>
+    <li><a href="#crimson-crown">Crimson Crown</a></li>
+    <li><a href="#lore">Lore</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero__inner">
+    <div class="hero__kicker">The Gates Are Open</div>
+    <h1 class="hero__title">
+      Monroe
+      <span>Reign</span>
+    </h1>
+    <p class="hero__sub">Dark pop. Gothic carnival. Where chaos becomes couture.</p>
+    <div class="hero__cta">
+      <a href="#sweet-venom" class="btn btn--primary">Enter the Archive</a>
+      <a href="#saint-reign" class="btn btn--ghost">Saint &amp; Reign</a>
+    </div>
+  </div>
+  <div class="hero__scroll">Descend</div>
+</section>
+
+<!-- ── RIBBON 1 ── -->
+<div class="ribbon ribbon--gold" aria-hidden="true">
+  <div class="ribbon__track">
+    <span class="ribbon__item">Sweet Venom <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Midnight Toxins <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Death Wish <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Black Honey <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Kerosene + Matches <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Checkmate Blindfold <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Shadow With Opinions <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">I&#8217;ll Never Let You Leave <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Sweet Venom <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Midnight Toxins <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Death Wish <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Black Honey <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Kerosene + Matches <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Checkmate Blindfold <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">Shadow With Opinions <span class="ribbon__sep">✦</span></span>
+    <span class="ribbon__item">I&#8217;ll Never Let You Leave <span class="ribbon__sep">✦</span></span>
+  </div>
+</div>
+
+<!-- ── SWEET VENOM ── -->
+<section class="section" id="sweet-venom">
+  <div class="section__bg"></div>
+  <div class="section__content">
+    <div class="section__header reveal">
+      <span class="section__kicker">The Archive — Vol. 01</span>
+      <h2 class="section__title">Sweet Venom</h2>
+      <div class="section__rule"></div>
+    </div>
+
+    <div class="sv-layout">
+      <div class="sv-tracks reveal reveal-delay-1">
+        <p class="act-label">Act I <span>Dangerous Attraction</span></p>
+        <ul class="track-list">
+          <li class="track-row"><span class="track-num">01</span><span class="track-title">Midnight Toxins</span></li>
+          <li class="track-row"><span class="track-num">02</span><span class="track-title">Nightshade</span></li>
+          <li class="track-row"><span class="track-num">03</span><span class="track-title">Electric Damage</span></li>
+          <li class="track-row"><span class="track-num">04</span><span class="track-title">Death Wish</span></li>
+          <li class="track-row"><span class="track-num">05</span><span class="track-title">Beautiful Wreck</span></li>
+          <li class="track-row"><span class="track-num">06</span><span class="track-title">Black Honey</span></li>
+          <li class="track-row"><span class="track-num">07</span><span class="track-title">Beautiful Disaster</span></li>
+        </ul>
+        <p class="act-label">Act II <span>Romanticized Chaos</span></p>
+        <ul class="track-list">
+          <li class="track-row"><span class="track-num">08</span><span class="track-title">Savage Hearts</span></li>
+          <li class="track-row"><span class="track-num">09</span><span class="track-title">Kerosene + Matches</span></li>
+          <li class="track-row"><span class="track-num">10</span><span class="track-title">Matches + Gasoline</span></li>
+        </ul>
+        <p class="act-label">Act III <span>Psychological Games</span></p>
+        <ul class="track-list">
+          <li class="track-row"><span class="track-num">11</span><span class="track-title">Crimson Pulse</span></li>
+          <li class="track-row"><span class="track-num">12</span><span class="track-title">Blackroom Confession</span></li>
+          <li class="track-row"><span class="track-num">13</span><span class="track-title">Checkmate Blindfold</span></li>
+          <li class="track-row"><span class="track-num">14</span><span class="track-title">Fallout &amp; Flames</span></li>
+          <li class="track-row"><span class="track-num">15</span><span class="track-title">Neuro Shock</span></li>
+          <li class="track-row"><span class="track-num">16</span><span class="track-title">Cold Blooded</span></li>
+          <li class="track-row"><span class="track-num">17</span><span class="track-title">Shadow With Opinions</span></li>
+        </ul>
+        <p class="act-label">Act IV <span>Toxic Entrapment</span></p>
+        <ul class="track-list">
+          <li class="track-row"><span class="track-num">18</span><span class="track-title">Venomous Arms</span></li>
+          <li class="track-row"><span class="track-num">19</span><span class="track-title">Cold Read</span></li>
+          <li class="track-row"><span class="track-num">20</span><span class="track-title">Live Wire</span></li>
+          <li class="track-row"><span class="track-num">21</span><span class="track-title">I&#8217;ll Never Let You Leave</span></li>
+        </ul>
+        <div class="stream-row">
+          <a href="#" class="stream-pill">
+            <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            Spotify
+          </a>
+          <a href="#" class="stream-pill">
+            <svg viewBox="0 0 24 24"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.064-2.31-2.24-3.03a6.779 6.779 0 00-2.19-.76c-.65-.12-1.31-.16-1.96-.18C15.4 0 15.11 0 12 0s-3.4 0-5.36.08a6.3 6.3 0 00-2.17.26 5.6 5.6 0 00-2.24 1.42A5.56 5.56 0 00.69 4.07a6.3 6.3 0 00-.26 2.17C.35 8.3.35 8.6 0 12s0 3.4.08 5.36a6.3 6.3 0 00.26 2.17 5.6 5.6 0 001.42 2.24 5.56 5.56 0 002.24 1.33c.65.19 1.31.3 1.97.32.68.03 1.32.05 1.97.05C9.6 24 9.9 24 12 24s3.4 0 5.36-.08a6.3 6.3 0 002.17-.26 5.6 5.6 0 002.24-1.42 5.56 5.56 0 001.33-2.24c.19-.65.3-1.31.32-1.97.03-.68.05-1.32.05-1.97C24 15.4 24 15.1 24 12s0-3.4-.006-5.876zM12 17.8a5.8 5.8 0 110-11.6 5.8 5.8 0 010 11.6zm6.04-10.49a1.36 1.36 0 110-2.72 1.36 1.36 0 010 2.72z"/></svg>
+            Apple Music
+          </a>
+          <a href="#" class="stream-pill">
+            <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+            YouTube
+          </a>
+        </div>
+        <a href="/sweet-venom/" class="btn btn--ghost" style="margin-top:1.5rem;display:inline-block;">Open the Toxicology Archive →</a>
+      </div>
+
+      <div class="sv-art reveal reveal-delay-2">
+        <div class="photo-slot sv-photo">
+          <div class="photo-slot__label">Monroe Reign</div>
+          <div class="photo-slot__sub">Photo coming soon</div>
+        </div>
+        <p class="sv-bio">Twenty-one vials. One carefully crafted poison. <em>Sweet Venom</em> is Monroe Reign's debut archive — a full-length dissection of manipulation, desire, and the particular glamour of walking away from something beautiful and broken.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RIBBON 2 ── -->
+<div class="ribbon ribbon--red ribbon--reverse" aria-hidden="true">
+  <div class="ribbon__track">
+    <span class="ribbon__item">Red Flag Carnival <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Ride the Gaslight <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Win a Love Bomb <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Enter the Gilded Cage <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Saint &amp; Reign <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Chaos Couture <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Red Flag Carnival <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Ride the Gaslight <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Win a Love Bomb <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Enter the Gilded Cage <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Saint &amp; Reign <span class="ribbon__sep">❖</span></span>
+    <span class="ribbon__item">Chaos Couture <span class="ribbon__sep">❖</span></span>
+  </div>
+</div>
+
+<!-- ── SAINT & REIGN ── -->
+<section class="section" id="saint-reign">
+  <div class="section__bg"></div>
+  <div class="section__content">
+    <div class="section__header reveal">
+      <span class="section__kicker">Collaborations</span>
+      <h2 class="section__title">Saint &amp; Reign</h2>
+      <div class="section__rule"></div>
+    </div>
+
+    <div class="sr-layout">
+      <div class="sv-art reveal reveal-delay-1">
+        <div class="photo-slot sr-photo"><span class="photo-slot__label">Saint &amp; Reign</span><span class="photo-slot__sub">The Red Flag Carnival</span><img src="/images/saint-reign.jpg" alt="Monroe Reign &amp; Cain Saint at the Red Flag Carnival" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;" onerror="this.remove()"></div>
+      </div>
+
+      <div class="release-stack reveal reveal-delay-2">
+        <div class="release-card">
+          <div class="release-vial">Single — Monroe Reign × Cain Saint</div>
+          <div class="release-title">Red Flags Make It Fashion</div>
+          <p class="release-desc">The first time Cain Saint walked into the frame, the whole room shifted. <strong>Irresistible. Impossible. Right on brand.</strong></p>
+          <div class="stream-row" style="margin-top:1rem;">
+            <a href="#" class="stream-pill">Stream Now</a>
+          </div>
+        </div>
+        <div class="release-card">
+          <div class="release-vial">Single — Monroe Reign × Cain Saint</div>
+          <div class="release-title">High Heels &amp; Headaches</div>
+          <p class="release-desc">The sequel nobody asked for and everyone needed. <strong>More Cain. More chaos. Exactly as glamorous as it sounds.</strong></p>
+          <div class="stream-row" style="margin-top:1rem;">
+            <a href="#" class="stream-pill">Stream Now</a>
+          </div>
+        </div>
+        <a href="/sweet-venom/" class="btn btn--ghost" style="align-self:flex-start;">Vial 17 — Shadow With Opinions →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CRIMSON CROWN ── -->
+<section class="section" id="crimson-crown">
+  <div class="section__bg"></div>
+  <div class="section__content">
+    <div class="section__header reveal">
+      <span class="section__kicker">The Label</span>
+      <h2 class="section__title">Crimson Crown Records</h2>
+      <div class="section__rule"></div>
+    </div>
+
+    <div class="cc-grid">
+      <div class="cc-card reveal reveal-delay-1">
+        <div class="cc-avatar">
+          <span class="cc-avatar__initials">MR</span>
+        </div>
+        <h3 class="cc-name">Monroe Reign</h3>
+        <div class="cc-role">Founder · Dark Pop Artist</div>
+        <p class="cc-bio">She didn't wait for the industry to let her in. She built the door, the room, and the entire mythology behind it.</p>
+      </div>
+      <div class="cc-card reveal reveal-delay-2">
+        <div class="cc-avatar">
+          <span class="cc-avatar__initials">CS</span>
+        </div>
+        <h3 class="cc-name">Cain Saint</h3>
+        <div class="cc-role">Co-Founder · Dark Pop Artist</div>
+        <p class="cc-bio">The necessary foil. The beautiful problem. Saint by name, chaos by nature — Cain completes the crown.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="https://www.chaoscovenstead.com/crimson-crown.html" class="btn btn--ghost reveal reveal-delay-3">Full Roster &amp; Label Info →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── RIBBON 3 ── -->
+<div class="ribbon ribbon--dark" aria-hidden="true">
+  <div class="ribbon__track">
+    <span class="ribbon__item">The Lore is Real <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">The Carnival Never Closes <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">She Set It On Fire <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">And Walked Out Wearing the Crown <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">Red Flag Carnival <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">Enter at Your Own Risk <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">The Lore is Real <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">The Carnival Never Closes <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">She Set It On Fire <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">And Walked Out Wearing the Crown <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">Red Flag Carnival <span class="ribbon__sep">◆</span></span>
+    <span class="ribbon__item">Enter at Your Own Risk <span class="ribbon__sep">◆</span></span>
+  </div>
+</div>
+
+<!-- ── LORE / GARDEN ── -->
+<section class="section" id="lore">
+  <div class="section__bg"></div>
+  <div class="section__content">
+    <div class="section__header reveal">
+      <span class="section__kicker">The Garden</span>
+      <h2 class="section__title">From the Archive</h2>
+      <div class="section__rule"></div>
+    </div>
+
+    <div class="lore-quote reveal">
+      <span class="lore-quote__mark">"</span>
+      <blockquote class="lore-quote__text">
+        She was not born into the story.<br>
+        She wrote the story, set it on fire,<br>
+        and walked out of the smoke wearing the crown.
+      </blockquote>
+      <div class="lore-quote__attr">— Monroe Reign, The Archive</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="footer__logo">Monroe Reign</div>
+  <p class="footer__tagline">Dark pop. Gothic carnival. Where chaos becomes couture.</p>
+  <ul class="footer__links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="/sweet-venom/">Sweet Venom</a></li>
+    <li><a href="#saint-reign">Saint &amp; Reign</a></li>
+    <li><a href="https://www.chaoscovenstead.com/crimson-crown.html">Crimson Crown</a></li>
+    <li><a href="https://www.chaoscovenstead.com" target="_blank" rel="noopener">Chaos Covenstead</a></li>
+  </ul>
+  <div class="footer__divider"></div>
+  <p class="footer__copy">© 2026 Monroe Reign / Crimson Crown Records. All rights reserved.</p>
+</footer>
+
+<script>
+// Nav scroll state
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('is-scrolled', window.scrollY > 60);
+}, { passive: true });
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('is-visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
