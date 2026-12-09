@@ -328,6 +328,29 @@ a { color: inherit; text-decoration: none; }
   margin: 1.5rem auto 0;
 }
 
+/* ── LISTEN ── */
+#listen .section__bg {
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgba(122,0,14,0.35) 0%, transparent 65%),
+    linear-gradient(180deg, var(--black) 0%, #0e0410 50%, var(--black) 100%);
+}
+#listen .section__content { padding: 5rem 2.5rem; max-width: 820px; }
+#listen .section__header { margin-bottom: 2.5rem; }
+.player-frame {
+  position: relative;
+  padding: 10px;
+  border: 1px solid rgba(201,168,76,0.25);
+  background: rgba(5,2,8,0.6);
+  box-shadow: 0 0 60px rgba(196,30,58,0.18);
+}
+.player-frame::before {
+  content: '';
+  position: absolute; inset: -6px;
+  border: 1px solid rgba(201,168,76,0.1);
+  pointer-events: none;
+}
+.player-frame iframe { display: block; border: 0; border-radius: 12px; width: 100%; height: 352px; }
+
 /* ── SWEET VENOM ── */
 #sweet-venom .section__bg {
   background:
@@ -766,6 +789,7 @@ a { color: inherit; text-decoration: none; }
 <nav class="nav" id="nav">
   <div class="nav__logo">Monroe Reign</div>
   <ul class="nav__links">
+    <li><a href="#listen">Listen</a></li>
     <li><a href="#sweet-venom">Sweet Venom</a></li>
     <li><a href="#saint-reign">Saint &amp; Reign</a></li>
     <li><a href="#crimson-crown">Crimson Crown</a></li>
@@ -814,6 +838,21 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 
+<!-- ── LISTEN ── -->
+<section class="section" id="listen">
+  <div class="section__bg"></div>
+  <div class="section__content">
+    <div class="section__header reveal">
+      <span class="section__kicker">Now Playing</span>
+      <h2 class="section__title">Listen</h2>
+      <div class="section__rule"></div>
+    </div>
+    <div class="player-frame reveal reveal-delay-1">
+      <iframe data-testid="embed-iframe" title="Monroe Reign on Spotify" src="https://open.spotify.com/embed/artist/2wYYgbhM49sep2uEQFLh6L?utm_source=generator&amp;theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
 <!-- ── SWEET VENOM ── -->
 <section class="section" id="sweet-venom">
   <div class="section__bg"></div>
@@ -860,7 +899,7 @@ a { color: inherit; text-decoration: none; }
           <li class="track-row"><span class="track-num">21</span><span class="track-title">I&#8217;ll Never Let You Leave</span></li>
         </ul>
         <div class="stream-row">
-          <a href="#" class="stream-pill">
+          <a href="https://open.spotify.com/artist/2wYYgbhM49sep2uEQFLh6L" class="stream-pill" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
             Spotify
           </a>
