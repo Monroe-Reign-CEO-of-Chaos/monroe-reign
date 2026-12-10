@@ -985,8 +985,32 @@
       font-size: 0.55rem;
       letter-spacing: 0.4em;
       color: var(--text-dim);
-      opacity: 0.6;
     }
+    footer .listen-strip {
+      display: inline-block;
+      margin-bottom: 1.6rem;
+      padding: 0.9rem 1.8rem;
+      border: 1px solid rgba(201,162,75,0.45);
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold, #c9a24b);
+      text-decoration: none;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    footer .listen-strip em { font-style: normal; color: #f0e2cc; }
+    footer .listen-strip:hover { background: rgba(201,162,75,0.08); box-shadow: 0 0 24px rgba(201,162,75,0.2); }
+    footer .listen-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem 1.6rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase;
+    }
+    footer .listen-links a { color: var(--gold, #c9a24b); text-decoration: none; opacity: 0.8; }
+    footer .listen-links a:hover { opacity: 1; }
+    footer .listen-links--social { margin-bottom: 2.2rem; }
+    footer .footer-tagline { opacity: 0.6; margin: 0; }
+    footer .listen-strip-wrap { display: block; }
 
     /* ============================================================
        RESPONSIVE
@@ -1245,7 +1269,7 @@
     <!-- ============================================================
          VIDEO VAULT
     ============================================================= -->
-    <div class="video-vault">
+    <div class="video-vault" id="music-videos">
       <p class="video-vault-label">☣ Visual Evidence — Full Exposure</p>
       <h2 class="video-vault-title">The <span>Music Videos</span></h2>
 
@@ -1576,7 +1600,21 @@
   </div><!-- /page-wrapper -->
 
   <footer>
-    ☣ chaos bible — sweet venom ☣ album one ☣ every track a chapter, every chapter a dose ☣
+    <div class="listen-strip-wrap"><a class="listen-strip" href="https://ffm.to/theglamoroussweetvenom" target="_blank" rel="noopener">☣ Listen to <em>The Glamourous Sweet Venom</em> everywhere ☣</a></div>
+    <div class="listen-links" role="navigation" aria-label="Streaming platforms">
+      <a href="https://open.spotify.com/artist/2wYYgbhM49sep2uEQFLh6L" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://music.apple.com/ca/album/the-glamourous-sweet-venom/6790322860" target="_blank" rel="noopener">Apple Music</a>
+      <a href="https://tidal.com/album/542607588/u" target="_blank" rel="noopener">Tidal</a>
+      <a href="https://music.amazon.ca/albums/B0H8NQ56BY" target="_blank" rel="noopener">Amazon Music</a>
+      <a href="https://audiomack.com/ceoofchaos/album/the-glamourous-sweet-venom" target="_blank" rel="noopener">Audiomack</a>
+    </div>
+    <div class="listen-links listen-links--social" role="navigation" aria-label="Socials">
+      <a href="https://www.instagram.com/monroereignofficial" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@monroereignofficial" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.facebook.com/MonroeReignOfficial" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://ffm.bio/monroereign" target="_blank" rel="noopener">All Links</a>
+    </div>
+    <p class="footer-tagline">☣ chaos bible — sweet venom ☣ album one ☣ every track a chapter, every chapter a dose ☣</p>
   </footer>
 
   <!-- ============================================================
