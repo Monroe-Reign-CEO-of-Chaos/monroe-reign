@@ -418,6 +418,20 @@ a { color: inherit; text-decoration: none; }
 .act-label:first-child { margin-top: 0; }
 .act-label span { color: rgba(240,226,204,0.45); letter-spacing: 0.15em; text-transform: none; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 0.85rem; margin-left: 0.4rem; }
 .track-list .track-row { grid-template-columns: 2.5rem 1fr; padding: 0.42rem 0; }
+.track-tag {
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid rgba(201,168,76,0.45);
+  font-family: 'Cinzel', serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  vertical-align: 0.15em;
+}
+.stream-pill--soon { opacity: 0.55; cursor: default; }
+.stream-pill--soon:hover { background: rgba(201,168,76,0.05); border-color: rgba(201,168,76,0.3); box-shadow: none; }
 
 .sv-art { }
 .photo-slot {
@@ -780,6 +794,9 @@ a { color: inherit; text-decoration: none; }
   .hero__sub { font-size: 1.1rem; margin-bottom: 1.6rem; }
   .hero__cta .btn { padding: 0.75rem 2rem; }
   .hero__scroll { display: none; }
+  #listen .section__content { padding: 4rem 0.6rem; }
+  .player-frame { padding: 5px; }
+  .player-frame::before { inset: -4px; }
 }
 </style>
 </head>
@@ -867,10 +884,10 @@ a { color: inherit; text-decoration: none; }
       <div class="sv-tracks reveal reveal-delay-1">
         <p class="act-label">Act I <span>Dangerous Attraction</span></p>
         <ul class="track-list">
-          <li class="track-row"><span class="track-num">01</span><span class="track-title">Midnight Toxins</span></li>
+          <li class="track-row"><span class="track-num">01</span><span class="track-title">Midnight Toxins<span class="track-tag">Single</span></span></li>
           <li class="track-row"><span class="track-num">02</span><span class="track-title">Nightshade</span></li>
           <li class="track-row"><span class="track-num">03</span><span class="track-title">Electric Damage</span></li>
-          <li class="track-row"><span class="track-num">04</span><span class="track-title">Death Wish</span></li>
+          <li class="track-row"><span class="track-num">04</span><span class="track-title">Death Wish<span class="track-tag">Single</span></span></li>
           <li class="track-row"><span class="track-num">05</span><span class="track-title">Beautiful Wreck</span></li>
           <li class="track-row"><span class="track-num">06</span><span class="track-title">Black Honey</span></li>
           <li class="track-row"><span class="track-num">07</span><span class="track-title">Beautiful Disaster</span></li>
@@ -889,7 +906,7 @@ a { color: inherit; text-decoration: none; }
           <li class="track-row"><span class="track-num">14</span><span class="track-title">Fallout &amp; Flames</span></li>
           <li class="track-row"><span class="track-num">15</span><span class="track-title">Neuro Shock</span></li>
           <li class="track-row"><span class="track-num">16</span><span class="track-title">Cold Blooded</span></li>
-          <li class="track-row"><span class="track-num">17</span><span class="track-title">Shadow With Opinions</span></li>
+          <li class="track-row"><span class="track-num">17</span><span class="track-title">Shadow With Opinions (&amp; Really Good Hair)<span class="track-tag">Single</span></span></li>
         </ul>
         <p class="act-label">Act IV <span>Toxic Entrapment</span></p>
         <ul class="track-list">
@@ -960,7 +977,7 @@ a { color: inherit; text-decoration: none; }
 
       <div class="release-stack reveal reveal-delay-2">
         <div class="release-card">
-          <div class="release-vial">Single — Monroe Reign × Cain Saint</div>
+          <div class="release-vial">Out Now — Single · Album II</div>
           <div class="release-title">Red Flags Make It Fashion</div>
           <p class="release-desc">The first time Cain Saint walked into the frame, the whole room shifted. <strong>Irresistible. Impossible. Right on brand.</strong></p>
           <div class="stream-row" style="margin-top:1rem;">
@@ -968,11 +985,11 @@ a { color: inherit; text-decoration: none; }
           </div>
         </div>
         <div class="release-card">
-          <div class="release-vial">Single — Monroe Reign × Cain Saint</div>
+          <div class="release-vial">Coming Soon — Album II</div>
           <div class="release-title">High Heels &amp; Headaches</div>
           <p class="release-desc">The sequel nobody asked for and everyone needed. <strong>More Cain. More chaos. Exactly as glamorous as it sounds.</strong></p>
           <div class="stream-row" style="margin-top:1rem;">
-            <a href="#" class="stream-pill">Stream Now</a>
+            <span class="stream-pill stream-pill--soon">Coming Soon</span>
           </div>
         </div>
         <a href="/sweet-venom/" class="btn btn--ghost" style="align-self:flex-start;">Vial 17 — Shadow With Opinions →</a>

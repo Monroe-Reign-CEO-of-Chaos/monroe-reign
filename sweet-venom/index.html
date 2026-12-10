@@ -873,6 +873,15 @@
       transform: rotate(-8deg);
       pointer-events: none;
     }
+    @media (max-width: 900px) {
+      .stamp {
+        position: static;
+        display: block;
+        width: fit-content;
+        margin: 2.5rem 0.5rem 0.5rem auto;
+        transform: rotate(-6deg);
+      }
+    }
 
     /* ============================================================
        CLOSE BUTTON
@@ -918,14 +927,14 @@
     .fracture-burst {
       position: fixed;
       inset: 0;
-      z-index: 99;
+      z-index: 120;
       pointer-events: none;
       opacity: 0;
     }
 
     .fracture-burst.fire {
       background: radial-gradient(
-        ellipse at center,
+        circle at var(--bx, 50%) var(--by, 50%),
         rgba(255,255,255,0.85) 0%,
         rgba(232, 190, 130, 0.5) 25%,
         rgba(201, 162, 75, 0.2) 55%,
@@ -935,16 +944,25 @@
     }
 
     @keyframes burstFlash {
-      0%   { opacity: 0;   transform: scale(0.5); }
-      15%  { opacity: 0.9; transform: scale(1.05); }
+      0%   { opacity: 0; }
+      15%  { opacity: 0.9; }
       40%  { opacity: 0.6; }
-      100% { opacity: 0;   transform: scale(1.2); }
+      100% { opacity: 0; }
     }
 
+    .shard.is-breaking {
+      animation: vialBreak 0.42s cubic-bezier(0.5, 0, 0.75, 0) forwards !important;
+    }
+    @keyframes vialBreak {
+      0%   { transform: scale(1);    filter: brightness(1); }
+      35%  { transform: scale(1.12) rotate(-2deg); filter: brightness(2.2); }
+      100% { transform: scale(0.6) rotate(4deg); filter: brightness(3); opacity: 0; }
+    }
     .fracture-piece {
       position: fixed;
-      z-index: 98;
-      background: rgba(255,255,255,0.25);
+      z-index: 121;
+      background: linear-gradient(135deg, rgba(255,255,255,0.55), rgba(232,190,130,0.25));
+      box-shadow: 0 0 10px rgba(232,190,130,0.5);
       clip-path: polygon(50% 0%, 100% 60%, 70% 100%, 0% 80%, 20% 20%);
       pointer-events: none;
       animation: shardScatter var(--dur, 0.6s) ease-out forwards;
@@ -1488,7 +1506,7 @@
         <div class="shard-inner">
           <span class="shard-status"></span>
           <p class="shard-track-number">VIAL — 17</p>
-          <h2 class="shard-title">Shadow With Opinions</h2>
+          <h2 class="shard-title">Shadow With Opinions (&amp; Really Good Hair)</h2>
           <p class="shard-alias">The Invisible Hand</p>
           <div class="shard-divider"></div>
           <p class="shard-excerpt">DOSAGE: SYSTEMIC. "You don't see me but I'm always there." Control without a single raised voice.</p>
@@ -1825,8 +1843,8 @@
         annotation: 'FIELD NOTE: A stylish, mid-record palette cleanser. After the psychological horror of the preceding exposures, this returns to toxic glamour — proof that even fully detached, the friction is enough to start a fire, or a blizzard.'
       },
       {
-        track: '17', title: 'Shadow With Opinions', alias: 'The Invisible Hand', chapter: 'Chaos Era — Chapter XVII',
-        imageSrc: '', imageAlt: 'Shadow With Opinions',
+        track: '17', title: 'Shadow With Opinions (& Really Good Hair)', alias: 'The Invisible Hand', chapter: 'Chaos Era — Chapter XVII',
+        imageSrc: '/images/sweet-venom/shadow-with-opinions.jpg', imageAlt: 'Shadow With Opinions',
         lyrics: `<p>You don't see me but I'm always there<br>
                  Like a shadow with opinions and really good hair<br>
                  So what are you then — a ghost? a god?<br>
@@ -1911,7 +1929,6 @@
       paneImage.innerHTML = '';
       loadEnvironment(data);
 
-      triggerFracture();
       overlay.style.display = 'flex';
       void overlay.offsetHeight; // force reflow so CSS transition fires
       overlay.classList.add('open');
@@ -1968,25 +1985,49 @@
       });
     }
 
-    function triggerFracture() {
+    /* The vial shatters where it was touched, then the report opens. */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let breaking = false;
+    function triggerFracture(originEl) {
+      const r = originEl ? originEl.getBoundingClientRect() : null;
+      const cx = r ? r.left + r.width / 2 : innerWidth / 2;
+      const cy = r ? r.top + r.height / 2 : innerHeight / 2;
+      fractureBurst.style.setProperty('--bx', cx + 'px');
+      fractureBurst.style.setProperty('--by', cy + 'px');
       fractureBurst.classList.remove('fire');
       void fractureBurst.offsetWidth;
       fractureBurst.classList.add('fire');
-      for (let i = 0; i < 10; i++) {
+      const reach = Math.min(innerWidth, innerHeight) * 0.45;
+      for (let i = 0; i < 18; i++) {
         const piece = document.createElement('div');
         piece.className = 'fracture-piece';
-        const size = 20 + Math.random() * 40;
+        const size = 8 + Math.random() * 26;
+        const angle = (i / 18) * Math.PI * 2 + Math.random() * 0.4;
+        const dist = reach * (0.45 + Math.random() * 0.55);
         piece.style.width = size + 'px';
         piece.style.height = size + 'px';
-        piece.style.left = (40 + Math.random() * 20) + 'vw';
-        piece.style.top = (40 + Math.random() * 20) + 'vh';
-        piece.style.setProperty('--tx', (Math.random() * 300 - 150) + 'px');
-        piece.style.setProperty('--ty', (Math.random() * 300 - 150) + 'px');
-        piece.style.setProperty('--rot', (Math.random() * 180 - 90) + 'deg');
-        piece.style.setProperty('--dur', (0.5 + Math.random() * 0.4) + 's');
+        piece.style.left = (cx - size / 2) + 'px';
+        piece.style.top = (cy - size / 2) + 'px';
+        piece.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        piece.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        piece.style.setProperty('--rot', (Math.random() * 360 - 180) + 'deg');
+        piece.style.setProperty('--dur', (0.55 + Math.random() * 0.35) + 's');
         document.body.appendChild(piece);
         setTimeout(() => piece.remove(), 1000);
       }
+    }
+    function breakVial(shard) {
+      if (breaking) return;
+      const track = shard.dataset.track;
+      if (reduceMotion) { openTrack(track); return; }
+      breaking = true;
+      shard.classList.add('is-breaking');
+      triggerFracture(shard);
+      setTimeout(() => {
+        openTrack(track);
+        breaking = false;
+        setTimeout(() => shard.classList.remove('is-breaking'), 600);
+      }, 380);
     }
 
     const warmed = new Set();
@@ -2001,11 +2042,11 @@
       shard.addEventListener('mouseenter', () => warmEnvironment(shard.dataset.track));
       shard.addEventListener('focus', () => warmEnvironment(shard.dataset.track));
       shard.addEventListener('touchstart', () => warmEnvironment(shard.dataset.track), { passive: true });
-      shard.addEventListener('click', () => openTrack(shard.dataset.track));
+      shard.addEventListener('click', () => breakVial(shard));
       shard.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          openTrack(shard.dataset.track);
+          breakVial(shard);
         }
       });
     });
